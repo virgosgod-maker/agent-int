@@ -1,0 +1,181 @@
+/* ── Glint Global Styles (ported from Swift theme system) ──────── */
+
+:root {
+  /* Backgrounds */
+  --bg-window: #0a0b10;
+  --bg-pane: #0b0a14;
+  --bg-sidebar: #0b0a14;
+
+  /* Text hierarchy */
+  --text-1: #ecedf2;
+  --text-2: #b7b9c8;
+  --text-3: #7e8290;
+  --text-4: #757a91;
+
+  /* Accents */
+  --accent: #8c8cff;
+  --accent-bright: #8c8cff;
+  --green: #30d158;
+  --orange: #ff9f0a;
+  --pink: #ff6482;
+  --cyan: #64d2ff;
+
+  /* Separators */
+  --divider: rgba(255, 255, 255, 0.045);
+  --border: rgba(255, 255, 255, 0.07);
+
+  /* Vibrancy tints */
+  --sidebar-tint-top: rgba(19, 17, 28, 0.86);
+  --sidebar-tint-bottom: rgba(11, 10, 22, 0.90);
+  --toolbar-tint: rgba(15, 13, 24, 0.86);
+  --glass-tint: rgba(19, 17, 28, 0.50);
+
+  /* Terminal */
+  --term-bg: #0b0a14;
+  --term-fg: #ecedf2;
+  --term-cursor: #8c8cff;
+  --term-selection: #8c8cff;
+
+  /* Typography */
+  --font-ui: 500 13px/1.4 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-ui-small: 500 12px/1.4 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-caption: 600 10.5px/1.2 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-section: 600 10.5px/1.4 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 400 12.5px/1.4 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  --font-status: 500 11px/1.4 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+
+  /* Spacing */
+  --sidebar-width: 244px;
+  --header-height: 52px;
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 10px;
+
+  /* Animation */
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Reset & Base ──────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-window);
+  color: var(--text-1);
+  font: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* ── Selection ─────────────────────────────────────────────────── */
+
+::selection {
+  background: var(--accent);
+  color: var(--text-1);
+}
+
+/* ── Focus ring ────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── Utility classes ───────────────────────────────────────────── */
+
+.font-ui { font: var(--font-ui); }
+.font-ui-small { font: var(--font-ui-small); }
+.font-caption { font: var(--font-caption); }
+.font-section { font: var(--font-section); }
+.font-mono { font: var(--font-mono); }
+.font-status { font: var(--font-status); }
+
+.text-1 { color: var(--text-1); }
+.text-2 { color: var(--text-2); }
+.text-3 { color: var(--text-3); }
+.text-4 { color: var(--text-4); }
+.text-accent { color: var(--accent); }
+
+/* ── Glass effect ──────────────────────────────────────────────── */
+
+.glass {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+.glass-sidebar {
+  background: linear-gradient(
+    to bottom,
+    var(--sidebar-tint-top),
+    var(--sidebar-tint-bottom)
+  );
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+.glass-toolbar {
+  background: var(--toolbar-tint);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+/* ── Status dot animations ─────────────────────────────────────── */
+
+@keyframes breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes breathe-fast {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes completion-flash {
+  0% { opacity: 0; transform: scale(1); }
+  12% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.02); }
+}
+
+/* ── Transition utilities ──────────────────────────────────────── */
+
+.transition-opacity {
+  transition: opacity 0.18s var(--ease-out);
+}
+
+.transition-transform {
+  transition: transform 0.18s var(--ease-out);
+}
+
+.transition-all {
+  transition: all 0.18s var(--ease-out);
+}
